@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Commerce Store</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">NextGen <span>Store</span></div>
+        <div class="nav-links" id="nav-links">
+            <a href="#" onclick="showPage('catalog')">Catalog</a>
+            <a href="#" onclick="showPage('cart')">Cart (<span id="cart-count">0</span>)</a>
+            <a href="#" onclick="showPage('login')" id="nav-login">Login</a>
+            <a href="#" onclick="logout()" id="nav-logout" style="display: none;">Logout</a>
+            <a href="#" onclick="showPage('admin')" id="nav-admin" style="display: none;">Admin</a>
+        </div>
+    </nav>
+
+    <main id="app">
+        <!-- Pages will be injected here -->
+        
+        <div id="page-catalog" class="page active">
+            <header class="hero">
+                <h1>Welcome to the Future of Shopping</h1>
+                <p>Discover premium products curated just for you.</p>
+            </header>
+            <div class="products-grid" id="products-container">
+                <!-- Products dynamically loaded here -->
+            </div>
+        </div>
+
+        <div id="page-cart" class="page">
+            <h2>Your Cart</h2>
+            <div class="cart-container" id="cart-items">
+                <!-- Cart items dynamically loaded here -->
+            </div>
+            <div class="cart-summary">
+                <h3>Total: $<span id="cart-total">0.00</span></h3>
+                <button class="btn btn-primary" onclick="checkout()">Checkout</button>
+            </div>
+        </div>
+
+        <div id="page-login" class="page">
+            <div class="auth-card">
+                <h2>Login</h2>
+                <form id="login-form" onsubmit="handleLogin(event)">
+                    <div class="input-group">
+                        <label>Email</label>
+                        <input type="email" id="login-email" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Password</label>
+                        <input type="password" id="login-password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Login</button>
+                    <p class="auth-switch">Don't have an account? <a href="#" onclick="showPage('register')">Register</a></p>
+                </form>
+            </div>
+        </div>
+        
+        <div id="page-register" class="page">
+            <div class="auth-card">
+                <h2>Register</h2>
+                <form id="register-form" onsubmit="handleRegister(event)">
+                    <div class="input-group">
+                        <label>Email</label>
+                        <input type="email" id="register-email" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Password</label>
+                        <input type="password" id="register-password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Register</button>
+                    <p class="auth-switch">Already have an account? <a href="#" onclick="showPage('login')">Login</a></p>
+                </form>
+            </div>
+        </div>
+
+        <div id="page-admin" class="page">
+            <h2>Admin Dashboard</h2>
+            <div class="admin-sections">
+                <div class="admin-panel">
+                    <h3>Manage Products</h3>
+                    <form id="add-product-form" onsubmit="handleAddProduct(event)">
+                        <input type="text" id="prod-name" placeholder="Name" required>
+                        <input type="text" id="prod-desc" placeholder="Description" required>
+                        <input type="number" id="prod-price" placeholder="Price" step="0.01" required>
+                        <input type="number" id="prod-stock" placeholder="Stock" required>
+                        <input type="text" id="prod-img" placeholder="Image URL (optional)">
+                        <button type="submit" class="btn btn-primary">Add Product</button>
+                    </form>
+                </div>
+                <div class="admin-panel">
+                    <h3>Orders</h3>
+                    <div id="admin-orders-container">
+                        <!-- Admin orders here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <div id="toast" class="toast">Message here</div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
